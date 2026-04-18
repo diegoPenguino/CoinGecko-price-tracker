@@ -1,0 +1,25 @@
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editors
+.idea/
+.vscode/
+
+# Python files
+__pycache__/
+
+# Environment variables file
+.env
+.env.*
+!.env.example
+
+# ChromaDB 
+chroma_data/
+
+# Os files
+Desktop.ini
+Thumbs.db
+.DS_Store

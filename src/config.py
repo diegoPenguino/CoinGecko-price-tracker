@@ -1,0 +1,38 @@
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    # Postgres
+    postgres_host: str
+    postgres_port: int
+    postgres_db: str
+    postgres_user: str
+    postgres_password: str = Field(repr=False)
+
+    # OpenAI
+    openai_api_key: str = Field(repr=False)
+    openai_embedding_model: str = "text-embedding-3-small"
+    openai_chat_model: str = "gpt-4o-mini"
+
+    # MercadoLibre
+    ml_base_url: str = "https://api.mercadolibre.com"
+    ml_site_id: str = "MLA"
+    ml_category_id: str = "MLA1055"
+
+    # ChromaDB
+    chroma_persist_dir: str = "./chroma_data"
+
+    log_level: str = "INFO"
+
+    @property
+    def database_url(self) -> str:
+        return (
+            f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        )
+
+
+settings = Settings()  # pyright: ignore[reportCallIssue]

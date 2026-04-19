@@ -10,22 +10,30 @@ class PriceRepository(ABC):
         """Persist a price record."""
 
     @abstractmethod
-    def get_price_history(self, product_id: str, limit: int = 90) -> list[PriceRecord]:
+    def get_price_history(self, product_id: str, limit: int = 30) -> list[PriceRecord]:
         """Return price history for a product, newest first."""
 
     @abstractmethod
     def price_exists(self, product_id: str, fetched_at: datetime) -> bool:
         """Check if a price snapshot already exists at the given time."""
 
+    @abstractmethod
+    def list_product_ids(self) -> list[str]:
+        """Return all tracked product identifiers."""
+
 
 class ProductDataFetcher(ABC):
     @abstractmethod
     def fetch_products(self, category_id: str, limit: int) -> list[dict]:
-        """Fetch products from external source."""
+        """Fetch price entities from external source."""
 
     @abstractmethod
     def fetch_reviews(self, product_id: str) -> list[str]:
-        """Fetch product reviews."""
+        """Fetch optional context snippets for an entity."""
+
+    @abstractmethod
+    def fetch_price_history(self, product_id: str, days: int) -> list[dict]:
+        """Fetch daily historical prices for a product/entity."""
 
 
 class AnomalyDetector(ABC):

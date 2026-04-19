@@ -17,10 +17,11 @@ class Settings(BaseSettings):
     openai_embedding_model: str = "text-embedding-3-small"
     openai_chat_model: str = "gpt-4o-mini"
 
-    # MercadoLibre
-    ml_base_url: str = "https://api.mercadolibre.com"
-    ml_site_id: str = "MLA"
-    ml_category_id: str = "MLA1055"
+    # CoinGecko
+    cg_base_url: str = "https://api.coingecko.com/api/v3"
+    cg_api_key: str = Field(default="", repr=False)
+    cg_vs_currency: str = "usd"
+    cg_category_id: str = "layer-1"
 
     # ChromaDB
     chroma_persist_dir: str = "./chroma_data"

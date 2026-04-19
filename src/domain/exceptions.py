@@ -1,18 +1,18 @@
-class FinUpError(Exception):
+class BaseError(Exception):
     """Base exception for all domain errors."""
 
 
-class PriceIngestionError(FinUpError):
+class PriceFetchError(BaseError):
     """Raised when price data cannot be fetched or stored."""
 
 
-class AnomalyDetectionError(FinUpError):
-    """Raised when anomaly detection fails for a product."""
+class AnomalyDetectionError(BaseError):
+    """Raised when anomaly detection fails for a product/coin."""
 
 
-class AlertGenerationError(FinUpError):
+class AlertGenerationError(BaseError):
     """Raised when RAG-based alert generation fails."""
 
 
-class ProductNotFoundError(FinUpError):
-    """Raised when a product does not exist in the database."""
+class ProductNotFoundError(BaseError):
+    """Raised when a product/coin does not exist in the database."""

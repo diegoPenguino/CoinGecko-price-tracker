@@ -16,7 +16,6 @@ class PriceRecord(BaseModel):
     title: str
     price: Decimal
     currency: str
-    source: str
     fetched_at: datetime
 
 

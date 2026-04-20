@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     # ChromaDB
     chroma_persist_dir: str = "./chroma_data"
 
+    # Anomaly detection
+    anomaly_price_drop_threshold: float = 0.03
+    ewma_span: int = 7
+
     log_level: str = "INFO"
 
     @property
